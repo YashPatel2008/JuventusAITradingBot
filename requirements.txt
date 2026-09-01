@@ -1,0 +1,7 @@
+pandas
+numpy
+python-dotenv
+optuna
+alpaca-py
+google-genai
+pytest

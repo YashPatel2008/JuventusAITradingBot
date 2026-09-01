@@ -1,0 +1,3 @@
+2026-09-01 18:11:39,815 WARNING trading_bot No data file supplied; using synthetic sample backtest data.
+2026-09-01 18:11:40,417 INFO trading_bot Backtest result: BacktestResult(total_return=0.33180000000000004, sharpe_ratio=0.0, profit_factor=33180000.000000007, win_rate=1.0, max_drawdown=0.0, trades=1)
+2026-09-01 18:14:03,331 WARNING trading_bot No local CSV supplied; pulling recent historical bars from Alpaca for NVDA instead of using synthetic data.
