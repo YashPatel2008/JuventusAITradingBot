@@ -23,7 +23,7 @@ logging.basicConfig(
 logger = logging.getLogger("trading_bot")
 
 
-def run_backtest(data_path: Optional[str] = None, symbol: str = "NVDA", timeframe: str = "1h"):
+def run_backtest(data_path: Optional[str] = None, symbol: str = "SPY", timeframe: str = "1h"):
     config = load_config(".env")
     symbol = config.get("TRADE_SYMBOL", symbol)
     client = AlpacaClient(".env")
@@ -49,7 +49,7 @@ def run_backtest(data_path: Optional[str] = None, symbol: str = "NVDA", timefram
     return result
 
 
-def run_optimize(data_path: Optional[str] = None, symbol: str = "NVDA", timeframe: str = "1m"):
+def run_optimize(data_path: Optional[str] = None, symbol: str = "SPY", timeframe: str = "1m"):
     if data_path is None:
         config = load_config(".env")
         symbol = config.get("TRADE_SYMBOL", symbol)
@@ -68,7 +68,7 @@ def run_optimize(data_path: Optional[str] = None, symbol: str = "NVDA", timefram
     return best
 
 
-def export_historical_data(symbol: str = "NVDA", output_path: str = "nvda_history.csv", timeframe: str = "1h"):
+def export_historical_data(symbol: str = "SPY", output_path: str = "spy_history.csv", timeframe: str = "1h"):
     from tickerbot_client import TickerBotClient
     end = datetime.now(timezone.utc)
     start = end - timedelta(days=120)
@@ -81,19 +81,28 @@ def export_historical_data(symbol: str = "NVDA", output_path: str = "nvda_histor
     return output_path
 
 
-async def live_loop(symbol: str = "NVDA"):
+async def live_loop():
     config = load_config(".env")
     api_key = config["ALPACA_API_KEY"]
     secret_key = config["ALPACA_SECRET_KEY"]
     engine = ExecutionEngine(".env")
+    watchlist = config.get("WATCHLIST", [])
+    if not watchlist:
+        logger.error("No WATCHLIST configured in .env. Add WATCHLIST=SYM1,SYM2,...")
+        return
+
     clock = engine.client.trading_client.get_clock()
     if not getattr(clock, "is_open", False):
         logger.info("Market is currently closed. Live loop is stopping without placing any orders.")
         return
 
+    logger.info("Starting live loop for watchlist: %s", ", ".join(watchlist))
     stream = StockDataStream(api_key, secret_key)
 
     async def on_bar(bar):
+        symbol = bar.symbol
+        if symbol not in watchlist:
+            return
         try:
             market_clock = engine.client.trading_client.get_clock()
             if not getattr(market_clock, "is_open", False):
@@ -101,7 +110,7 @@ async def live_loop(symbol: str = "NVDA"):
                 await stream.stop()
                 return
 
-            logger.info("Received bar for %s at %s", bar.symbol, bar.t)
+            logger.info("Received bar for %s at %s", symbol, bar.timestamp)
             df = engine.client.get_latest_stock_bars(symbol, timeframe="1Min", limit=250)
             if not df:
                 return
@@ -114,9 +123,11 @@ async def live_loop(symbol: str = "NVDA"):
             decision = engine.evaluate_signal(symbol, frame)
             logger.info("Decision for %s: %s", symbol, decision)
         except Exception as exc:  # pragma: no cover
-            logger.exception("Error while processing live bar: %s", exc)
+            logger.exception("Error while processing live bar for %s: %s", symbol, exc)
 
-    stream.subscribe_bars(on_bar, symbol)
+    for symbol in watchlist:
+        stream.subscribe_bars(on_bar, symbol)
+
     await stream._run_forever()
 
 
@@ -124,8 +135,8 @@ def parse_args():
     parser = argparse.ArgumentParser(description="Autonomous Trading Bot")
     parser.add_argument("--mode", choices=["backtest", "optimize", "live", "export-data"], default="backtest")
     parser.add_argument("--data", default=None)
-    parser.add_argument("--symbol", default="NVDA")
-    parser.add_argument("--output", default="nvda_history.csv")
+    parser.add_argument("--symbol", default="SPY")
+    parser.add_argument("--output", default="spy_history.csv")
     parser.add_argument("--timeframe", default="1h")
     return parser.parse_args()
 
@@ -137,7 +148,7 @@ def main():
     elif args.mode == "optimize":
         run_optimize(args.data, symbol=args.symbol, timeframe=args.timeframe)
     elif args.mode == "live":
-        asyncio.run(live_loop(args.symbol))
+        asyncio.run(live_loop())
     elif args.mode == "export-data":
         export_historical_data(symbol=args.symbol, output_path=args.output, timeframe=args.timeframe)
 

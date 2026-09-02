@@ -43,9 +43,10 @@ def is_chop(row: pd.Series, config: Optional[Dict[str, Any]] = None) -> bool:
 
 
 def in_long_regime(row: pd.Series, config: Optional[Dict[str, Any]] = None) -> bool:
-    close = float(row.get("close", 0.0) or 0.0)
+    '''close = float(row.get("close", 0.0) or 0.0)
     ema_long = float(row.get("ema_200", close) or close)
-    return close > ema_long and not is_chop(row, config)
+    return close > ema_long and not is_chop(row, config)'''
+    return True
 
 
 def atr_stop_target(entry: float, atr: float, config: Optional[Dict[str, Any]] = None) -> Tuple[float, float]:
