@@ -1,7 +1,10 @@
 import logging
 import os
 import time
+from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
+
+import pandas as pd
 
 from alpaca.data.historical import StockHistoricalDataClient
 from alpaca.data.historical.option import OptionHistoricalDataClient
@@ -19,6 +22,41 @@ from alpaca.trading.requests import (
 from config import load_config
 
 logger = logging.getLogger("trading_bot")
+
+
+def _coerce_timeframe_minutes(timeframe: str) -> int:
+    if timeframe.endswith("Min"):
+        try:
+            return int(timeframe[:-3])
+        except ValueError:
+            return 1
+    if timeframe.endswith("Hour"):
+        try:
+            return int(timeframe[:-4]) * 60
+        except ValueError:
+            return 60
+    return 1
+
+
+def _to_timeframe(timeframe: str) -> TimeFrame:
+    minutes = _coerce_timeframe_minutes(timeframe)
+    if minutes <= 0:
+        minutes = 1
+    return TimeFrame(minutes, TimeFrameUnit.Minute)
+
+
+def _bar_to_dict(bar: Any) -> Dict[str, Any]:
+    if isinstance(bar, dict):
+        return dict(bar)
+    if hasattr(bar, "model_dump"):
+        return bar.model_dump()
+    if hasattr(bar, "dict"):
+        return bar.dict()
+    return {
+        key: getattr(bar, key)
+        for key in ["open", "high", "low", "close", "volume", "timestamp", "symbol", "trade_count", "vwap"]
+        if hasattr(bar, key)
+    }
 
 
 class AlpacaClient:
@@ -57,30 +95,115 @@ class AlpacaClient:
         return None
 
     def get_latest_stock_bars(self, symbol: str, timeframe: str = "1Min", limit: int = 100) -> List[Dict[str, Any]]:
-        tf = TimeFrame.from_duration(int(timeframe.rstrip("Min" or "Min")), TimeFrameUnit.Minute) if timeframe.endswith("Min") else TimeFrame.Minute
-        request = StockBarsRequest(symbol_or_symbols=[symbol], timeframe=tf, limit=limit)
+        clock = self.trading_client.get_clock()
+        safe_end = clock.timestamp.astimezone(timezone.utc) - timedelta(days=1)
+        request = StockBarsRequest(
+            symbol_or_symbols=[symbol],
+            timeframe=_to_timeframe(timeframe),
+            start=safe_end - timedelta(days=7),
+            end=safe_end,
+            limit=limit,
+        )
         bars = self.stock_client.get_stock_bars(request)
         entries = bars[symbol]
         return [
             {
-                "open": float(bar.o),
-                "high": float(bar.h),
-                "low": float(bar.l),
-                "close": float(bar.c),
-                "volume": float(bar.v),
-                "timestamp": getattr(bar, "t", None),
+                "open": float(_bar_to_dict(bar)["open"]),
+                "high": float(_bar_to_dict(bar)["high"]),
+                "low": float(_bar_to_dict(bar)["low"]),
+                "close": float(_bar_to_dict(bar)["close"]),
+                "volume": float(_bar_to_dict(bar)["volume"]),
+                "timestamp": _bar_to_dict(bar).get("timestamp"),
             }
             for bar in entries
         ]
 
+    def get_historical_stock_bars(
+        self,
+        symbol: str,
+        start: Optional[datetime] = None,
+        end: Optional[datetime] = None,
+        timeframe: str = "1Min",
+        limit: int = 5000,
+    ) -> List[Dict[str, Any]]:
+        clock = self.trading_client.get_clock()
+        server_now = clock.timestamp.astimezone(timezone.utc)
+        safe_end = server_now - timedelta(days=1)
+
+        if end is not None:
+            end = min(end, safe_end)
+        else:
+            end = safe_end
+
+        if start is None:
+            start = end - timedelta(days=30)
+        elif start >= end:
+            start = end - timedelta(days=1)
+
+        tf = _to_timeframe(timeframe)
+
+        request = StockBarsRequest(
+            symbol_or_symbols=[symbol],
+            timeframe=tf,
+            start=start,
+            end=end,
+            limit=limit,
+        )
+        bars = self.stock_client.get_stock_bars(request)
+        entries = bars[symbol]
+        return [
+            {
+                "open": float(_bar_to_dict(bar)["open"]),
+                "high": float(_bar_to_dict(bar)["high"]),
+                "low": float(_bar_to_dict(bar)["low"]),
+                "close": float(_bar_to_dict(bar)["close"]),
+                "volume": float(_bar_to_dict(bar)["volume"]),
+                "timestamp": _bar_to_dict(bar).get("timestamp"),
+            }
+            for bar in entries
+        ]
+
+    def export_stock_bars_to_csv(
+        self,
+        symbol: str,
+        output_path: str,
+        start: Optional[datetime] = None,
+        end: Optional[datetime] = None,
+        timeframe: str = "1Min",
+        limit: int = 5000,
+    ) -> str:
+        clock = self.trading_client.get_clock()
+        server_now = clock.timestamp.astimezone(timezone.utc)
+        safe_end = server_now - timedelta(days=1)
+
+        if end is None:
+            end = safe_end
+        else:
+            end = min(end, safe_end)
+
+        if start is None:
+            start = end - timedelta(days=30)
+
+        bars = self.get_historical_stock_bars(symbol=symbol, start=start, end=end, timeframe=timeframe, limit=limit)
+        if not bars:
+            raise ValueError(f"No historical bars returned for {symbol}.")
+
+        frame = pd.DataFrame(bars)
+        if "timestamp" in frame.columns:
+            frame["timestamp"] = pd.to_datetime(frame["timestamp"])
+
+        desired_columns = ["timestamp", "open", "high", "low", "close", "volume"]
+        for col in desired_columns:
+            if col not in frame.columns:
+                raise ValueError(f"Historical bars for {symbol} are missing required column: {col}")
+
+        frame = frame[desired_columns].sort_values("timestamp").reset_index(drop=True)
+        frame.to_csv(output_path, index=False)
+        logger.info("Saved %s historical bars for %s to %s", len(frame), symbol, output_path)
+        return output_path
+
     def get_latest_option_bars(self, symbol: str, expiration: str, strike: float, option_type: str, timeframe: str = "1Min", limit: int = 50):
-        tf = TimeFrame.Minute
-        if timeframe.endswith("Min"):
-            try:
-                minutes = int(timeframe.rstrip("Min"))
-                tf = TimeFrame.from_duration(minutes, TimeFrameUnit.Minute)
-            except Exception:
-                tf = TimeFrame.Minute
+        tf = _to_timeframe(timeframe)
         req = OptionBarsRequest(
             symbol_or_symbols=[symbol],
             timeframe=tf,

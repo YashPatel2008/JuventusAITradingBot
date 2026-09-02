@@ -1,0 +1,13 @@
+.env
+.env.*
+strategy_config.json
+strategy_config*.json
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+*.log
+strategy_conflicts.json

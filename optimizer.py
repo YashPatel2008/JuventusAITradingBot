@@ -28,8 +28,13 @@ class StrategyOptimizer:
         self.config["EXIT_THRESHOLD"] = exit_threshold
         self.config["STOP_LOSS_MULTIPLIER"] = stop_loss_mult
 
-        result = Backtester(self.data).run()
-        score = result.sharpe_ratio + (result.total_return * 0.1) + (result.profit_factor * 0.5) + (result.win_rate * 2.0)
+        result = Backtester(self.data, starting_equity=10000.0).run()
+        score = (
+            result.sharpe_ratio
+            + min(result.total_return / 100.0, 1.0)
+            + min(result.profit_factor / 5.0, 1.0)
+            + (result.win_rate * 2.0)
+        )
         return float(score)
 
     def optimize(self, n_trials: int = 8) -> Dict[str, Any]:

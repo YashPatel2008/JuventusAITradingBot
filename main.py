@@ -2,10 +2,13 @@ import argparse
 import asyncio
 import logging
 import os
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
+import pandas as pd
 from alpaca.data.live import StockDataStream
 
+from alpaca_client import AlpacaClient
 from backtester import Backtester
 from config import load_config
 from execution_engine import ExecutionEngine
@@ -19,58 +22,84 @@ logging.basicConfig(
 logger = logging.getLogger("trading_bot")
 
 
-def run_backtest(data_path: str | None = None):
+def run_backtest(data_path: str | None = None, symbol: str = "NVDA", timeframe: str = "1h"):
+    config = load_config(".env")
+    symbol = config.get("TRADE_SYMBOL", symbol)
+    client = AlpacaClient(".env")
+    starting_equity = float(client.get_equity())
+
     if data_path is None:
-        logger.warning("No data file supplied; using synthetic sample backtest data.")
-        import pandas as pd
-
-        base = pd.DataFrame(
-            {
-                "open": [100.0 + i * 0.4 for i in range(80)],
-                "high": [101.0 + i * 0.45 for i in range(80)],
-                "low": [99.0 + i * 0.35 for i in range(80)],
-                "close": [100.5 + i * 0.42 for i in range(80)],
-                "volume": [1200 + i * 10 for i in range(80)],
-            }
-        )
-        result = Backtester(base).run()
+        end = datetime.now(timezone.utc)
+        start = end - timedelta(days=120)
+        from tickerbot_client import TickerBotClient
+        ticker_client = TickerBotClient(".env")
+        interval = "1h" if timeframe in {"1h", "60m", "1H"} else "1d" if timeframe in {"1d", "1D"} else "1m"
+        logger.warning("No local CSV supplied; fetching a larger-interval historical window for %s from TickerBot to reduce noise.", symbol)
+        bars = ticker_client.get_historical_bars(symbol=symbol, start=start, end=end, interval=interval, limit=5000)
+        if not bars:
+            raise RuntimeError(f"No historical bars returned from TickerBot for {symbol}.")
+        frame = pd.DataFrame(bars)
+        frame = frame[["timestamp", "open", "high", "low", "close", "volume"]].dropna().reset_index(drop=True)
+        result = Backtester(frame, starting_equity=starting_equity, account_client=client).run()
     else:
-        import pandas as pd
-
-        result = Backtester(pd.read_csv(data_path)).run()
+        result = Backtester(pd.read_csv(data_path), starting_equity=starting_equity, account_client=client).run()
 
     logger.info("Backtest result: %s", result)
     return result
 
 
-def run_optimize(data_path: str | None = None):
-    import pandas as pd
+def run_optimize(data_path: str | None = None, symbol: str = "NVDA", timeframe: str = "1m"):
+    if data_path is None:
+        config = load_config(".env")
+        symbol = config.get("TRADE_SYMBOL", symbol)
+        from tickerbot_client import TickerBotClient
+        end = datetime.now(timezone.utc)
+        start = end - timedelta(days=7)
+        logger.warning("No local CSV supplied; fetching a supported 1-minute historical window for %s from TickerBot for optimization.", symbol)
+        ticker_client = TickerBotClient(".env")
+        source = ticker_client.get_historical_dataframe(symbol=symbol, start=start, end=end, interval=timeframe, limit=5000)
+    else:
+        source = pd.read_csv(data_path)
 
-    source = pd.read_csv(data_path) if data_path else pd.DataFrame(
-        {
-            "open": [100.0 + i * 0.4 for i in range(80)],
-            "high": [101.0 + i * 0.45 for i in range(80)],
-            "low": [99.0 + i * 0.35 for i in range(80)],
-            "close": [100.5 + i * 0.42 for i in range(80)],
-            "volume": [1200 + i * 10 for i in range(80)],
-        }
-    )
     optimizer = StrategyOptimizer(source)
     best = optimizer.optimize(n_trials=3)
     logger.info("Best parameters: %s", best)
     return best
 
 
+def export_historical_data(symbol: str = "NVDA", output_path: str = "nvda_history.csv", timeframe: str = "1h"):
+    from tickerbot_client import TickerBotClient
+    end = datetime.now(timezone.utc)
+    start = end - timedelta(days=120)
+    ticker_client = TickerBotClient(".env")
+    interval = "1h" if timeframe in {"1h", "60m", "1H"} else "1d" if timeframe in {"1d", "1D"} else "1m"
+    frame = ticker_client.get_historical_dataframe(symbol=symbol, start=start, end=end, interval=interval, limit=5000)
+    frame["timeframe"] = interval
+    frame.to_csv(output_path, index=False)
+    logger.info("Exported historical data to %s with timeframe=%s", output_path, interval)
+    return output_path
+
+
 async def live_loop(symbol: str = "NVDA"):
     config = load_config(".env")
     api_key = config["ALPACA_API_KEY"]
     secret_key = config["ALPACA_SECRET_KEY"]
-    is_paper = bool(config.get("ALPACA_IS_PAPER", True))
-    stream = StockDataStream(api_key, secret_key, paper=is_paper)
     engine = ExecutionEngine(".env")
+    clock = engine.client.trading_client.get_clock()
+    if not getattr(clock, "is_open", False):
+        logger.info("Market is currently closed. Live loop is stopping without placing any orders.")
+        return
+
+    stream = StockDataStream(api_key, secret_key)
 
     async def on_bar(bar):
         try:
+            market_clock = engine.client.trading_client.get_clock()
+            if not getattr(market_clock, "is_open", False):
+                logger.info("Market closed during live loop. Stopping live stream.")
+                await stream.stop()
+                return
+
             logger.info("Received bar for %s at %s", bar.symbol, bar.t)
             df = engine.client.get_latest_stock_bars(symbol, timeframe="1Min", limit=50)
             if not df:
@@ -88,20 +117,24 @@ async def live_loop(symbol: str = "NVDA"):
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Autonomous Trading Bot")
-    parser.add_argument("--mode", choices=["backtest", "optimize", "live"], default="backtest")
+    parser.add_argument("--mode", choices=["backtest", "optimize", "live", "export-data"], default="backtest")
     parser.add_argument("--data", default=None)
     parser.add_argument("--symbol", default="NVDA")
+    parser.add_argument("--output", default="nvda_history.csv")
+    parser.add_argument("--timeframe", default="1h")
     return parser.parse_args()
 
 
 def main():
     args = parse_args()
     if args.mode == "backtest":
-        run_backtest(args.data)
+        run_backtest(args.data, symbol=args.symbol, timeframe=args.timeframe)
     elif args.mode == "optimize":
-        run_optimize(args.data)
+        run_optimize(args.data, symbol=args.symbol, timeframe=args.timeframe)
     elif args.mode == "live":
         asyncio.run(live_loop(args.symbol))
+    elif args.mode == "export-data":
+        export_historical_data(symbol=args.symbol, output_path=args.output, timeframe=args.timeframe)
 
 
 if __name__ == "__main__":

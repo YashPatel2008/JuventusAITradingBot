@@ -11,6 +11,7 @@ DEFAULT_CONFIG: Dict[str, Any] = {
     "ALPACA_PAPER": True,
     "GEMINI_API_KEY": "",
     "GEMINI_MODEL": "gemma-4-31b-it",
+    "TICKERBOT_API_KEY": "",
     "TRADE_SYMBOL": "NVDA",
     "WATCHLIST": ["NVDA"],
     "RISK_PER_TRADE": 0.015,

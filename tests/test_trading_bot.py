@@ -3,6 +3,7 @@ import math
 import pandas as pd
 import pytest
 
+from backtester import Backtester
 from config import load_config
 from indicators import compute_indicators
 from patterns import detect_patterns
@@ -95,3 +96,11 @@ def test_confluence_score_is_bounded_and_directional():
     assert 0.0 <= bullish_score <= 1.0
     assert 0.0 <= bearish_score <= 1.0
     assert bullish_score > bearish_score
+
+
+def test_backtester_uses_configured_starting_equity():
+    df = sample_ohlcv(24)
+    backtester = Backtester(df, starting_equity=100000.0)
+
+    assert backtester.starting_equity == 100000.0
+    assert backtester.starting_equity > 0

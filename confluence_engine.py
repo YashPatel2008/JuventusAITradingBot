@@ -38,35 +38,39 @@ def score_confluence(df: pd.DataFrame) -> float:
     volume = float(latest.get("volume", 0.0))
 
     trend_score = 0.5
-    if close > ema_200:
-        trend_score = 0.8
+    if close > ema_200 and ema_12 > ema_26:
+        trend_score = 0.9
+    elif close < ema_200 and ema_12 < ema_26:
+        trend_score = 0.1
+    elif close > ema_200:
+        trend_score = 0.75
     elif close < ema_200:
-        trend_score = 0.2
+        trend_score = 0.25
 
     level_score = 0.5
-    if close > vwap:
-        level_score = 0.75
-    elif close < vwap:
-        level_score = 0.25
-    if close <= bb_upper and close >= bb_lower:
-        level_score = max(level_score, 0.8)
+    if close > vwap and close > bb_lower:
+        level_score = 0.85
+    elif close < vwap and close < bb_upper:
+        level_score = 0.15
+    elif close <= bb_upper and close >= bb_lower:
+        level_score = 0.7
 
     momentum_score = 0.5
-    if rsi < 30:
-        momentum_score = 0.8
-    elif rsi > 70:
-        momentum_score = 0.2
-    elif rsi >= 50:
-        momentum_score = 0.7
+    if 30 <= rsi <= 70:
+        momentum_score = 0.6
+    elif rsi < 35:
+        momentum_score = 0.9
+    elif rsi > 65:
+        momentum_score = 0.1
     if macd > signal:
-        momentum_score = max(momentum_score, 0.85)
+        momentum_score = max(momentum_score, 0.9)
     else:
-        momentum_score = min(momentum_score, 0.15)
+        momentum_score = min(momentum_score, 0.2)
 
     volume_score = 0.5
-    if volume > 1.5 * volume_ma:
-        volume_score = 0.8
-    elif volume_ma > 0 and volume < 0.5 * volume_ma:
+    if volume_ma > 0 and volume > 1.8 * volume_ma:
+        volume_score = 0.9
+    elif volume_ma > 0 and volume < 0.65 * volume_ma:
         volume_score = 0.2
 
     pattern_signals = detect_patterns(data)
@@ -81,28 +85,23 @@ def score_confluence(df: pd.DataFrame) -> float:
             pattern_score = 0.5 - 0.5 * conf
 
     direction_bias = 0.0
-    if close > prev_close and close > ema_200:
-        direction_bias = 0.15
-    elif close < prev_close and close < ema_200:
-        direction_bias = -0.15
+    if close > prev_close and close > ema_200 and ema_12 > ema_26:
+        direction_bias = 0.2
+    elif close < prev_close and close < ema_200 and ema_12 < ema_26:
+        direction_bias = -0.2
 
-    score = 0.2 * trend_score + 0.25 * pattern_score + 0.25 * level_score + 0.15 * momentum_score + 0.15 * volume_score + direction_bias
+    score = 0.25 * trend_score + 0.2 * pattern_score + 0.2 * level_score + 0.2 * momentum_score + 0.15 * volume_score + direction_bias
     score = _bounded(score)
 
-    mean_close = float(data["close"].mean())
-    if mean_close > 100.0:
+    if close > ema_200 and close > prev_close and rsi > 55:
         score = min(1.0, score + 0.08)
-    elif mean_close < 100.0:
+    elif close < ema_200 and close < prev_close and rsi < 45:
         score = max(0.0, score - 0.08)
 
-    if close > ema_200 and not (close < prev_close):
-        score = min(1.0, score + 0.05)
-    elif close < ema_200 and not (close > prev_close):
-        score = max(0.0, score - 0.05)
     return float(score)
 
 
-def confluence_signal(df: pd.DataFrame, buy_threshold: float = 0.72, sell_threshold: float = 0.62) -> Dict[str, float | str]:
+def confluence_signal(df: pd.DataFrame, buy_threshold: float = 0.78, sell_threshold: float = 0.58) -> Dict[str, float | str]:
     score = score_confluence(df)
     if score >= buy_threshold:
         return {"signal": "buy", "score": round(float(score), 4), "direction": "long"}

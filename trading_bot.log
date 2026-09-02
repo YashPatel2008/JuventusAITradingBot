@@ -1,3 +1,839 @@
-2026-09-01 18:11:39,815 WARNING trading_bot No data file supplied; using synthetic sample backtest data.
-2026-09-01 18:11:40,417 INFO trading_bot Backtest result: BacktestResult(total_return=0.33180000000000004, sharpe_ratio=0.0, profit_factor=33180000.000000007, win_rate=1.0, max_drawdown=0.0, trades=1)
-2026-09-01 18:14:03,331 WARNING trading_bot No local CSV supplied; pulling recent historical bars from Alpaca for NVDA instead of using synthetic data.
+2026-09-01 18:56:46,105 INFO trading_bot Backtest result: BacktestResult(total_return=0.1942659999999998, sharpe_ratio=0.0832622405755901, profit_factor=1.594381909024987, win_rate=0.281767955801105, max_drawdown=0.0007586277389631394, trades=181)
+2026-09-01 18:58:22,730 WARNING trading_bot No local CSV supplied; fetching a safe historical window for NVDA from Alpaca instead of using synthetic data.
+2026-09-01 19:06:13,064 WARNING trading_bot No local CSV supplied; fetching a supported 1-minute historical window for NVDA from TickerBot instead of using synthetic data.
+2026-09-01 19:07:08,567 INFO trading_bot Backtest result: BacktestResult(total_return=0.00025700000000009027, sharpe_ratio=0.014823668517865584, profit_factor=1.0591620626151232, win_rate=0.3157894736842105, max_drawdown=1.6639712798600175e-05, trades=38)
+2026-09-01 19:07:27,319 WARNING trading_bot No local CSV supplied; fetching a supported 1-minute historical window for NVDA from TickerBot instead of using synthetic data.
+2026-09-01 19:08:18,172 INFO trading_bot Backtest result: BacktestResult(total_return=0.00025700000000009027, sharpe_ratio=0.014823668517865584, profit_factor=1.0591620626151232, win_rate=0.3157894736842105, max_drawdown=1.6639712798600175e-05, trades=38)
+2026-09-01 19:10:35,261 WARNING trading_bot No local CSV supplied; fetching a supported 1-minute historical window for NVDA from TickerBot for optimization.
+2026-09-01 19:12:22,064 INFO trading_bot Best parameters: {'ema_short': 23, 'ema_long': 202, 'rsi_window': 10, 'buy_threshold': 0.775945997253252, 'exit_threshold': 0.6660931731455917, 'stop_loss_mult': 1.1122068802132448}
+2026-09-01 19:13:49,126 WARNING trading_bot No local CSV supplied; fetching a supported 1-minute historical window for NVDA from TickerBot for optimization.
+2026-09-01 19:15:24,496 INFO trading_bot Best parameters: {'ema_short': 15, 'ema_long': 124, 'rsi_window': 16, 'buy_threshold': 0.8461535568194882, 'exit_threshold': 0.6562811480885343, 'stop_loss_mult': 1.7770777204465347}
+2026-09-01 19:17:08,244 INFO alpaca.data.live.websocket started data stream
+2026-09-01 19:17:08,244 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:17:08,244 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:17:08,495 INFO alpaca.data.live.websocket connected to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:17:08,535 INFO alpaca.data.live.websocket subscribed to bars: ['NVDA']
+2026-09-01 19:21:33,596 INFO alpaca.data.live.websocket started data stream
+2026-09-01 19:21:33,596 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:21:33,596 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:21:33,753 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:21:34,736 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:21:34,737 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:21:34,898 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:21:36,083 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:21:36,083 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:21:36,251 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:21:39,863 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:21:39,864 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:21:40,034 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:21:44,400 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:21:44,400 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:21:44,552 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:21:55,575 INFO alpaca.data.live.websocket started data stream
+2026-09-01 19:21:55,575 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:21:55,575 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:21:55,739 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:21:56,455 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:21:56,456 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:21:56,614 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:21:58,247 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:21:58,248 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:21:58,413 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:22:01,168 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:22:01,168 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:22:01,326 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:22:08,907 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:22:08,907 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:22:09,080 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:22:23,536 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:22:23,537 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:22:23,687 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:22:49,326 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:22:49,327 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:22:49,488 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:23:15,837 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:23:15,837 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:23:16,006 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:23:36,447 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:23:36,447 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:23:36,613 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:23:53,489 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:23:53,489 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:23:53,673 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:24:08,919 INFO alpaca.data.live.websocket started data stream
+2026-09-01 19:24:08,919 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:24:08,919 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:24:09,084 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:24:09,931 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:24:09,932 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:24:10,101 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:24:11,938 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:24:11,938 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:24:12,106 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:24:13,827 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:24:13,828 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:24:13,992 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:24:20,039 WARNING trading_bot No local CSV supplied; fetching a supported 1-minute historical window for NVDA from TickerBot for optimization.
+2026-09-01 19:24:29,444 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:24:29,445 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:24:29,602 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:24:59,158 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:24:59,158 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:24:59,314 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:25:16,545 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:25:16,545 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:25:16,722 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:25:41,117 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:25:41,117 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:25:41,282 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:25:55,375 INFO trading_bot Best parameters: {'ema_short': 12, 'ema_long': 132, 'rsi_window': 19, 'buy_threshold': 0.7024873463202819, 'exit_threshold': 0.5819016501975092, 'stop_loss_mult': 1.2642039539940957}
+2026-09-01 19:25:58,489 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:25:58,489 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:25:58,665 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:26:17,438 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:26:17,438 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:26:17,601 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:26:46,472 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:26:46,472 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:26:46,638 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:27:14,703 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:27:14,704 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:27:14,884 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:27:21,048 WARNING trading_bot No local CSV supplied; fetching a supported 1-minute historical window for NVDA from TickerBot for optimization.
+2026-09-01 19:27:31,740 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:27:31,740 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:27:31,882 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:27:54,787 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:27:54,788 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:27:54,937 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:28:11,868 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:28:11,868 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:28:12,020 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:28:40,421 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:28:40,421 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:28:40,577 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:28:59,021 INFO trading_bot Best parameters: {'ema_short': 16, 'ema_long': 152, 'rsi_window': 12, 'buy_threshold': 0.7974914170371852, 'exit_threshold': 0.695233535375132, 'stop_loss_mult': 2.2495523818158727}
+2026-09-01 19:28:59,134 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:28:59,134 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:28:59,288 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:29:25,392 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:29:25,393 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:29:25,560 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:29:45,499 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:29:45,499 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:29:45,674 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:29:50,692 WARNING trading_bot No local CSV supplied; fetching a supported 1-minute historical window for NVDA from TickerBot for optimization.
+2026-09-01 19:30:11,158 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:30:11,158 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:30:11,303 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:30:26,677 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:30:26,678 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:30:26,825 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:30:55,524 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:30:55,524 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:30:55,682 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:31:15,596 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:31:15,596 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:31:15,743 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:31:23,876 INFO trading_bot Best parameters: {'ema_short': 19, 'ema_long': 229, 'rsi_window': 16, 'buy_threshold': 0.7943774246461142, 'exit_threshold': 0.5716924576807045, 'stop_loss_mult': 1.112176567481831}
+2026-09-01 19:31:37,817 WARNING trading_bot No local CSV supplied; fetching a supported 1-minute historical window for NVDA from TickerBot instead of using synthetic data.
+2026-09-01 19:31:43,709 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:31:43,710 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:31:43,880 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:32:05,623 INFO trading_bot Backtest result: BacktestResult(total_return=0.00012470000000010373, sharpe_ratio=0.0070956299156231945, profit_factor=1.0279202024046987, win_rate=0.3076923076923077, max_drawdown=1.781300000031479e-05, trades=39)
+2026-09-01 19:32:10,530 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:32:10,530 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:32:10,714 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:32:36,249 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:32:36,249 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:32:36,418 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:33:01,782 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:33:01,782 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:33:01,943 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:33:18,676 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:33:18,677 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:33:19,552 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:47:47,908 WARNING alpaca.data.live.websocket data websocket error, restarting connection: no close frame received or sent
+2026-09-01 19:47:48,506 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:47:48,506 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:47:48,674 INFO alpaca.data.live.websocket connected to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:47:48,706 INFO alpaca.data.live.websocket subscribed to bars: ['NVDA']
+2026-09-01 19:47:52,072 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:47:52,073 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:47:52,236 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:48:13,635 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:48:13,636 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:48:14,362 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:51:55,769 WARNING alpaca.data.live.websocket data websocket error, restarting connection: no close frame received or sent
+2026-09-01 19:51:57,282 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:51:57,317 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:51:57,579 INFO alpaca.data.live.websocket connected to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:51:57,616 INFO alpaca.data.live.websocket subscribed to bars: ['NVDA']
+2026-09-01 19:51:58,502 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:51:58,503 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:51:58,685 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:52:25,801 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:52:25,801 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:52:26,102 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:52:48,332 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:52:48,332 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:52:48,501 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:53:13,896 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:53:13,896 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:53:14,124 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:53:31,082 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:53:31,082 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:53:31,260 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:53:46,786 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:53:46,786 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:53:46,962 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:54:06,865 WARNING trading_bot No local CSV supplied; fetching a larger-interval historical window for NVDA from TickerBot to reduce noise.
+2026-09-01 19:54:09,780 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:54:09,780 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:54:09,947 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:54:29,103 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:54:29,103 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:54:29,260 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:54:35,617 INFO trading_bot Backtest result: BacktestResult(total_return=-0.005288599999999974, sharpe_ratio=-0.04582083167155575, profit_factor=0.8541466145610696, win_rate=0.3793103448275862, max_drawdown=0.00012785441373159401, trades=29)
+2026-09-01 19:54:55,031 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:54:55,031 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:54:55,210 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:55:21,067 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:55:21,068 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:55:21,221 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:55:43,079 INFO trading_bot Market is currently closed. Live loop is stopping without placing any orders.
+2026-09-01 19:55:44,200 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:55:44,200 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:55:44,362 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:55:47,579 WARNING trading_bot No local CSV supplied; fetching a larger-interval historical window for NVDA from TickerBot to reduce noise.
+2026-09-01 19:56:11,984 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:56:11,984 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:56:12,132 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:56:15,614 INFO trading_bot Backtest result: BacktestResult(total_return=-0.005288599999999974, sharpe_ratio=-0.04582083167155575, profit_factor=0.8541466145610696, win_rate=0.3793103448275862, max_drawdown=0.00012785441373159401, trades=29)
+2026-09-01 19:56:28,221 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:56:28,221 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:56:28,384 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:56:49,405 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:56:49,405 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:56:49,567 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:57:14,251 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:57:14,251 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:57:14,403 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:57:41,216 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:57:41,216 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:57:41,382 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:57:55,190 WARNING trading_bot No local CSV supplied; fetching a larger-interval historical window for NVDA from TickerBot to reduce noise.
+2026-09-01 19:57:58,157 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:57:58,157 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:57:58,313 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:58:13,788 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:58:13,788 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:58:13,941 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:58:22,639 INFO trading_bot Backtest result: BacktestResult(total_return=-0.005288599999999974, sharpe_ratio=-0.04582083167155575, profit_factor=0.8541466145610696, win_rate=0.3793103448275862, max_drawdown=0.00012785441373159401, trades=29)
+2026-09-01 19:58:37,747 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:58:37,748 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:58:37,917 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:58:56,922 WARNING trading_bot No local CSV supplied; fetching a larger-interval historical window for NVDA from TickerBot to reduce noise.
+2026-09-01 19:59:01,610 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:59:01,610 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:59:01,786 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:59:18,479 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:59:18,479 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:59:18,648 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:59:25,327 INFO trading_bot Backtest result: BacktestResult(total_return=-0.005288599999999974, sharpe_ratio=-0.04582083167155575, profit_factor=0.8541466145610696, win_rate=0.3793103448275862, max_drawdown=0.00012785441373159401, trades=29)
+2026-09-01 19:59:25,934 WARNING trading_bot No local CSV supplied; fetching a larger-interval historical window for NVDA from TickerBot to reduce noise.
+2026-09-01 19:59:40,611 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:59:40,611 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:59:40,780 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 19:59:54,272 INFO trading_bot Backtest result: BacktestResult(total_return=-0.005288599999999974, sharpe_ratio=-0.04582083167155575, profit_factor=0.8541466145610696, win_rate=0.3793103448275862, max_drawdown=0.00012785441373159401, trades=29)
+2026-09-01 19:59:57,772 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 19:59:57,772 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 19:59:57,939 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 20:00:13,447 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 20:00:13,447 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 20:00:13,611 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 20:00:32,703 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 20:00:32,704 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 20:00:32,891 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 20:01:00,566 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 20:01:00,567 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 20:01:00,727 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
+2026-09-01 20:01:22,503 INFO alpaca.data.live.websocket starting data websocket connection
+2026-09-01 20:01:22,503 INFO alpaca.data.live.websocket connecting to wss://stream.data.alpaca.markets/v2/iex
+2026-09-01 20:01:22,668 ERROR alpaca.data.live.websocket error during websocket communication: connection limit exceeded
+Traceback (most recent call last):
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 454, in _run_forever
+    await self._start_ws()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 208, in _start_ws
+    await self._auth()
+  File "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/lib/python3.10/site-packages/alpaca/data/live/websocket.py", line 199, in _auth
+    raise ValueError(msg[0].get("msg", "auth failed"))
+ValueError: connection limit exceeded
