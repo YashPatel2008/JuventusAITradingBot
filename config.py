@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import os
 from typing import Any, Dict
 
@@ -15,13 +17,20 @@ DEFAULT_CONFIG: Dict[str, Any] = {
     "TRADE_SYMBOL": "NVDA",
     "WATCHLIST": ["NVDA"],
     "RISK_PER_TRADE": 0.015,
-    "BUY_THRESHOLD": 0.75,
-    "EXIT_THRESHOLD": 0.62,
+    "BUY_THRESHOLD": 0.8,
+    "EXIT_THRESHOLD": 0.5,
     "DEFAULT_POSITION_SIZE": 1,
-    "MAX_POSITION_SIZE": 5,
+    "MAX_POSITION_SIZE": 500,
+    "MAX_NOTIONAL_FRACTION": 0.25,
     "OPTION_STRIKE_DISTANCE": 0.05,
     "STOP_LOSS_MULTIPLIER": 1.75,
     "TAKE_PROFIT_MULTIPLIER": 2.5,
+    "SLIPPAGE_BPS": 5.0,
+    "COMMISSION_PER_SHARE": 0.0,
+    "CHOP_ATR_PCT": 0.008,
+    "CHOP_EMA_SPREAD_PCT": 0.002,
+    "AI_VETO_ENABLED": True,
+    "AI_MIN_CONFIDENCE": 0.7,
     "EMA_SHORT": 12,
     "EMA_MEDIUM": 26,
     "EMA_LONG": 200,
@@ -30,6 +39,34 @@ DEFAULT_CONFIG: Dict[str, Any] = {
     "VOLUME_MA_WINDOW": 20,
     "BUY_SIGNAL_MIN_SCORE": 0.72,
     "SELL_SIGNAL_MIN_SCORE": 0.6,
+}
+
+_FLOAT_KEYS = {
+    "RISK_PER_TRADE",
+    "BUY_THRESHOLD",
+    "EXIT_THRESHOLD",
+    "MAX_NOTIONAL_FRACTION",
+    "STOP_LOSS_MULTIPLIER",
+    "TAKE_PROFIT_MULTIPLIER",
+    "SLIPPAGE_BPS",
+    "COMMISSION_PER_SHARE",
+    "CHOP_ATR_PCT",
+    "CHOP_EMA_SPREAD_PCT",
+    "AI_MIN_CONFIDENCE",
+    "OPTION_STRIKE_DISTANCE",
+    "BUY_SIGNAL_MIN_SCORE",
+    "SELL_SIGNAL_MIN_SCORE",
+}
+
+_INT_KEYS = {
+    "DEFAULT_POSITION_SIZE",
+    "MAX_POSITION_SIZE",
+    "EMA_SHORT",
+    "EMA_MEDIUM",
+    "EMA_LONG",
+    "RSI_WINDOW",
+    "ATR_WINDOW",
+    "VOLUME_MA_WINDOW",
 }
 
 
@@ -66,6 +103,7 @@ def load_config(path: str = ".env") -> Dict[str, Any]:
 
     config["ALPACA_IS_PAPER"] = _coerce_bool(config.get("ALPACA_IS_PAPER", config.get("ALPACA_PAPER", True)))
     config["ALPACA_PAPER"] = config["ALPACA_IS_PAPER"]
+    config["AI_VETO_ENABLED"] = _coerce_bool(config.get("AI_VETO_ENABLED", True))
 
     if not config.get("GEMINI_MODEL"):
         config["GEMINI_MODEL"] = DEFAULT_CONFIG["GEMINI_MODEL"]
@@ -74,10 +112,12 @@ def load_config(path: str = ".env") -> Dict[str, Any]:
     if isinstance(config["WATCHLIST"], str):
         config["WATCHLIST"] = [symbol.strip() for symbol in config["WATCHLIST"].split(",") if symbol.strip()]
 
-    config["RISK_PER_TRADE"] = float(config.get("RISK_PER_TRADE", DEFAULT_CONFIG["RISK_PER_TRADE"]))
-    config["BUY_THRESHOLD"] = float(config.get("BUY_THRESHOLD", DEFAULT_CONFIG["BUY_THRESHOLD"]))
-    config["EXIT_THRESHOLD"] = float(config.get("EXIT_THRESHOLD", DEFAULT_CONFIG["EXIT_THRESHOLD"]))
     config["TRADE_SYMBOL"] = config.get("TRADE_SYMBOL", DEFAULT_CONFIG["TRADE_SYMBOL"]) or DEFAULT_CONFIG["TRADE_SYMBOL"]
+
+    for key in _FLOAT_KEYS:
+        config[key] = float(config.get(key, DEFAULT_CONFIG[key]))
+    for key in _INT_KEYS:
+        config[key] = int(float(config.get(key, DEFAULT_CONFIG[key])))
     return config
 
 

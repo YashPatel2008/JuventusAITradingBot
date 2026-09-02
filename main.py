@@ -1,9 +1,10 @@
+from __future__ import annotations
+
 import argparse
 import asyncio
 import logging
-import os
 from datetime import datetime, timedelta, timezone
-from typing import Any
+from typing import Optional
 
 import pandas as pd
 from alpaca.data.live import StockDataStream
@@ -22,7 +23,7 @@ logging.basicConfig(
 logger = logging.getLogger("trading_bot")
 
 
-def run_backtest(data_path: str | None = None, symbol: str = "NVDA", timeframe: str = "1h"):
+def run_backtest(data_path: Optional[str] = None, symbol: str = "NVDA", timeframe: str = "1h"):
     config = load_config(".env")
     symbol = config.get("TRADE_SYMBOL", symbol)
     client = AlpacaClient(".env")
@@ -40,15 +41,15 @@ def run_backtest(data_path: str | None = None, symbol: str = "NVDA", timeframe: 
             raise RuntimeError(f"No historical bars returned from TickerBot for {symbol}.")
         frame = pd.DataFrame(bars)
         frame = frame[["timestamp", "open", "high", "low", "close", "volume"]].dropna().reset_index(drop=True)
-        result = Backtester(frame, starting_equity=starting_equity, account_client=client).run()
+        result = Backtester(frame, starting_equity=starting_equity, account_client=client, config=config).run()
     else:
-        result = Backtester(pd.read_csv(data_path), starting_equity=starting_equity, account_client=client).run()
+        result = Backtester(pd.read_csv(data_path), starting_equity=starting_equity, account_client=client, config=config).run()
 
     logger.info("Backtest result: %s", result)
     return result
 
 
-def run_optimize(data_path: str | None = None, symbol: str = "NVDA", timeframe: str = "1m"):
+def run_optimize(data_path: Optional[str] = None, symbol: str = "NVDA", timeframe: str = "1m"):
     if data_path is None:
         config = load_config(".env")
         symbol = config.get("TRADE_SYMBOL", symbol)
@@ -101,11 +102,15 @@ async def live_loop(symbol: str = "NVDA"):
                 return
 
             logger.info("Received bar for %s at %s", bar.symbol, bar.t)
-            df = engine.client.get_latest_stock_bars(symbol, timeframe="1Min", limit=50)
+            df = engine.client.get_latest_stock_bars(symbol, timeframe="1Min", limit=250)
             if not df:
                 return
-            import pandas as pd
             frame = pd.DataFrame(df)
+            if engine.client.has_open_position(symbol):
+                closed = engine.close_if_exit_signal(symbol, frame)
+                if closed is not None:
+                    logger.info("Closed position for %s: %s", symbol, closed)
+                    return
             decision = engine.evaluate_signal(symbol, frame)
             logger.info("Decision for %s: %s", symbol, decision)
         except Exception as exc:  # pragma: no cover

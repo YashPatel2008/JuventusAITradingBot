@@ -1,5 +1,5 @@
 #!/bin/sh
-'''exec' "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/bin/python3.10" "$0" "$@"
+'''exec' "/Users/yashpatel/Desktop/Coding Projects/Trading Bot/.venv/bin/python3.14" "$0" "$@"
 ' '''
 import sys
 from websockets.cli import main

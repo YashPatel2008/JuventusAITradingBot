@@ -1,13 +1,12 @@
-import logging
-import math
-from typing import Any, Dict, Optional
+from __future__ import annotations
 
-from alpaca.trading.enums import OrderSide
+import logging
+from typing import Any, Dict, Optional
 
 from alpaca_client import AlpacaClient
 from config import load_config
-from confluence_engine import confluence_signal
-from indicators import compute_indicators
+from confluence_engine import score_row
+from strategy import compute_qty, evaluate_entry, prepare_market_data, should_exit_long
 
 logger = logging.getLogger("trading_bot")
 
@@ -18,33 +17,42 @@ class ExecutionEngine:
         self.client = AlpacaClient(config_path)
 
     def compute_position_size(self, symbol: str, entry_price: float, stop_price: float) -> int:
-        if entry_price <= 0 or stop_price <= 0:
-            return 0
         equity = float(self.client.get_equity())
-        risk_amount = equity * float(self.config.get("RISK_PER_TRADE", 0.01))
-        risk_distance = abs(entry_price - stop_price)
-        if risk_distance <= 0:
-            return 0
-        qty = math.floor(risk_amount / risk_distance)
-        max_qty = int(self.config.get("MAX_POSITION_SIZE", 5))
-        return max(1, min(qty, max_qty)) if qty > 0 else 0
+        return compute_qty(equity, entry_price, stop_price, self.config)
 
     def close_if_exit_signal(self, symbol: str, df: Any) -> Optional[Dict[str, Any]]:
-        signal = confluence_signal(df, self.config.get("BUY_THRESHOLD", 0.75), self.config.get("EXIT_THRESHOLD", 0.62))
-        if signal["signal"] == "sell":
-            logger.info("Exit signal for %s: %s", symbol, signal)
+        if not self.client.has_open_position(symbol):
+            return None
+        processed = prepare_market_data(df, self.config)
+        if processed.empty or len(processed) < 2:
+            return None
+        latest = processed.iloc[-1]
+        previous = processed.iloc[-2]
+        score = score_row(latest, previous)
+        if should_exit_long(score, latest, self.config):
+            logger.info("Exit signal for %s score=%s", symbol, score)
             return self.client.close_position(symbol)
         return None
 
     def evaluate_signal(self, symbol: str, df: Any) -> Dict[str, Any]:
-        signal = confluence_signal(df, self.config.get("BUY_THRESHOLD", 0.75), self.config.get("EXIT_THRESHOLD", 0.62))
-        if signal["signal"] == "buy" and not self.client.has_open_position(symbol):
-            latest = df.iloc[-1]
-            entry = float(latest["close"])
-            stop = float(latest.get("close", entry)) * 0.98
-            qty = self.compute_position_size(symbol, entry, stop)
-            if qty <= 0:
-                return {"signal": "hold", "reason": "position size zero"}
-            order = self.client.place_bracket_order(symbol, "buy", qty, entry, stop, entry * 1.04)
-            return {"signal": "buy", "qty": qty, "order": order}
-        return {"signal": signal["signal"], "score": signal["score"]}
+        processed = prepare_market_data(df, self.config)
+        if self.client.has_open_position(symbol):
+            closed = self.close_if_exit_signal(symbol, processed)
+            if closed is not None:
+                return {"signal": "sell", "order": closed}
+            latest = processed.iloc[-1]
+            previous = processed.iloc[-2] if len(processed) > 1 else latest
+            return {"signal": "hold", "score": score_row(latest, previous), "reason": "position open"}
+
+        decision = evaluate_entry(processed, self.config)
+        if decision.get("signal") != "buy":
+            return decision
+
+        entry = float(processed.iloc[-1]["close"])
+        stop = float(decision["stop"])
+        target = float(decision["target"])
+        qty = self.compute_position_size(symbol, entry, stop)
+        if qty <= 0:
+            return {"signal": "hold", "reason": "position size zero", "score": decision.get("score")}
+        order = self.client.place_bracket_order(symbol, "buy", qty, entry, stop, target)
+        return {"signal": "buy", "qty": qty, "stop": stop, "target": target, "order": order, "score": decision.get("score")}

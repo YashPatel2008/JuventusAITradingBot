@@ -27,8 +27,9 @@ class StrategyOptimizer:
         self.config["BUY_THRESHOLD"] = buy_threshold
         self.config["EXIT_THRESHOLD"] = exit_threshold
         self.config["STOP_LOSS_MULTIPLIER"] = stop_loss_mult
+        self.config["AI_VETO_ENABLED"] = False
 
-        result = Backtester(self.data, starting_equity=10000.0).run()
+        result = Backtester(self.data, starting_equity=100000.0, config=self.config).run()
         score = (
             result.sharpe_ratio
             + min(result.total_return / 100.0, 1.0)

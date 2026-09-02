@@ -1,1 +1,4 @@
-{}
+{
+  "tests/test_trading_bot.py::test_confluence_score_is_bounded_and_directional": true,
+  "tests/test_trading_bot.py::test_backtester_risk_sizes_and_exits_with_stops": true
+}

@@ -1,28 +1,69 @@
 from __future__ import annotations
 
-import math
-from typing import Dict, List
+import logging
+import re
+from typing import Any, Dict, List, Optional, Tuple
 
 import pandas as pd
 
+from gemini_client import analyze_market_with_gemini
 from indicators import compute_indicators
-from patterns import detect_patterns
+
+logger = logging.getLogger("trading_bot")
 
 
 def _bounded(value: float) -> float:
     return max(0.0, min(1.0, value))
 
 
-def score_confluence(df: pd.DataFrame) -> float:
-    if df is None or df.empty:
-        return 0.5
+def _extract_ai_bias(summary: str) -> float:
+    if not summary:
+        return 0.0
 
-    data = compute_indicators(df)
-    if data.empty:
-        return 0.5
+    match = re.search(r"\*\*Directional Bias\*\*:\s*(Bullish|Bearish|Neutral)", summary, flags=re.IGNORECASE)
+    if not match:
+        return 0.0
 
-    latest = data.iloc[-1]
-    previous = data.iloc[-2] if len(data) > 1 else latest
+    bias = match.group(1).lower()
+    if bias == "bullish":
+        return 1.0
+    if bias == "bearish":
+        return -1.0
+    return 0.0
+
+
+def _extract_ai_confidence(summary: str) -> float:
+    if not summary:
+        return 0.0
+
+    match = re.search(r"\*\*Confidence Score\*\*:\s*(\d+(?:\.\d+)?)%", summary, flags=re.IGNORECASE)
+    if not match:
+        return 0.0
+    try:
+        return float(match.group(1)) / 100.0
+    except ValueError:
+        return 0.0
+
+
+def snapshot_from_rows(latest: pd.Series, previous: pd.Series) -> List[Dict[str, Any]]:
+    close = float(latest["close"])
+    return [{
+        "close": round(close, 4),
+        "prev_close": round(float(previous.get("close", close)), 4),
+        "ema_12": round(float(latest.get("ema_12", close)), 4),
+        "ema_26": round(float(latest.get("ema_26", close)), 4),
+        "ema_200": round(float(latest.get("ema_200", close)), 4),
+        "rsi_14": round(float(latest.get("rsi_14", 50.0)), 4),
+        "macd": round(float(latest.get("macd", 0.0)), 4),
+        "signal": round(float(latest.get("signal", 0.0)), 4),
+        "atr": round(float(latest.get("atr", 0.0) or 0.0), 4),
+        "vwap": round(float(latest.get("vwap", close)), 4),
+        "volume": round(float(latest.get("volume", 0.0)), 4),
+        "volume_ma_20": round(float(latest.get("volume_ma_20", latest.get("volume", 0.0))), 4),
+    }]
+
+
+def score_row(latest: pd.Series, previous: pd.Series) -> float:
     close = float(latest["close"])
     prev_close = float(previous["close"])
     ema_200 = float(latest.get("ema_200", close))
@@ -32,76 +73,63 @@ def score_confluence(df: pd.DataFrame) -> float:
     macd = float(latest.get("macd", 0.0))
     signal = float(latest.get("signal", 0.0))
     vwap = float(latest.get("vwap", close))
-    bb_upper = float(latest.get("bb_upper", close))
-    bb_lower = float(latest.get("bb_lower", close))
-    volume_ma = float(latest.get("volume_ma_20", 0.0))
     volume = float(latest.get("volume", 0.0))
+    volume_ma = float(latest.get("volume_ma_20", volume))
 
-    trend_score = 0.5
-    if close > ema_200 and ema_12 > ema_26:
-        trend_score = 0.9
-    elif close < ema_200 and ema_12 < ema_26:
-        trend_score = 0.1
-    elif close > ema_200:
-        trend_score = 0.75
-    elif close < ema_200:
-        trend_score = 0.25
+    trend_bull = close > ema_200 and ema_12 > ema_26 and close > prev_close and macd > signal and rsi >= 55
+    trend_bear = close < ema_200 and ema_12 < ema_26 and close < prev_close and macd < signal and rsi <= 45
 
-    level_score = 0.5
-    if close > vwap and close > bb_lower:
-        level_score = 0.85
-    elif close < vwap and close < bb_upper:
-        level_score = 0.15
-    elif close <= bb_upper and close >= bb_lower:
-        level_score = 0.7
-
-    momentum_score = 0.5
-    if 30 <= rsi <= 70:
-        momentum_score = 0.6
-    elif rsi < 35:
-        momentum_score = 0.9
-    elif rsi > 65:
-        momentum_score = 0.1
-    if macd > signal:
-        momentum_score = max(momentum_score, 0.9)
+    if trend_bull and close > vwap and volume > volume_ma * 1.5:
+        base_score = 0.92
+    elif trend_bear and close < vwap and volume > volume_ma * 1.5:
+        base_score = 0.08
+    elif trend_bull:
+        base_score = 0.8
+    elif trend_bear:
+        base_score = 0.2
     else:
-        momentum_score = min(momentum_score, 0.2)
-
-    volume_score = 0.5
-    if volume_ma > 0 and volume > 1.8 * volume_ma:
-        volume_score = 0.9
-    elif volume_ma > 0 and volume < 0.65 * volume_ma:
-        volume_score = 0.2
-
-    pattern_signals = detect_patterns(data)
-    pattern_score = 0.5
-    if pattern_signals:
-        last_signal = pattern_signals[-1]
-        direction = last_signal.get("direction", "neutral")
-        conf = float(last_signal.get("confidence", 0.0))
-        if direction == "bullish":
-            pattern_score = 0.5 + 0.5 * conf
-        elif direction == "bearish":
-            pattern_score = 0.5 - 0.5 * conf
-
-    direction_bias = 0.0
-    if close > prev_close and close > ema_200 and ema_12 > ema_26:
-        direction_bias = 0.2
-    elif close < prev_close and close < ema_200 and ema_12 < ema_26:
-        direction_bias = -0.2
-
-    score = 0.25 * trend_score + 0.2 * pattern_score + 0.2 * level_score + 0.2 * momentum_score + 0.15 * volume_score + direction_bias
-    score = _bounded(score)
-
-    if close > ema_200 and close > prev_close and rsi > 55:
-        score = min(1.0, score + 0.08)
-    elif close < ema_200 and close < prev_close and rsi < 45:
-        score = max(0.0, score - 0.08)
-
-    return float(score)
+        base_score = 0.5
+    return float(_bounded(base_score))
 
 
-def confluence_signal(df: pd.DataFrame, buy_threshold: float = 0.78, sell_threshold: float = 0.58) -> Dict[str, float | str]:
+def score_confluence(df: pd.DataFrame) -> float:
+    if df is None or df.empty:
+        return 0.5
+
+    needed = {"ema_12", "ema_26", "ema_200", "rsi_14", "macd", "signal"}
+    data = df if needed.issubset(set(df.columns)) else compute_indicators(df)
+    if data.empty:
+        return 0.5
+
+    latest = data.iloc[-1]
+    previous = data.iloc[-2] if len(data) > 1 else latest
+    return score_row(latest, previous)
+
+
+def ai_allows_long(snapshot: List[Dict[str, Any]], config: Optional[Dict[str, Any]] = None) -> Tuple[bool, str]:
+    cfg = config or {}
+    min_conf = float(cfg.get("AI_MIN_CONFIDENCE", 0.7))
+    try:
+        summary = analyze_market_with_gemini(
+            snapshot,
+            api_key=cfg.get("GEMINI_API_KEY"),
+            model=cfg.get("GEMINI_MODEL"),
+        )
+    except Exception as exc:
+        logger.info("AI veto skipped after error: %s", exc)
+        return True, "ai unavailable"
+
+    if not summary:
+        return True, "ai unavailable"
+
+    bias = _extract_ai_bias(summary)
+    confidence = _extract_ai_confidence(summary)
+    if bias > 0 and confidence >= min_conf:
+        return True, "bullish conf=%.2f" % confidence
+    return False, "bias=%.1f conf=%.2f" % (bias, confidence)
+
+
+def confluence_signal(df: pd.DataFrame, buy_threshold: float = 0.8, sell_threshold: float = 0.2) -> Dict[str, Any]:
     score = score_confluence(df)
     if score >= buy_threshold:
         return {"signal": "buy", "score": round(float(score), 4), "direction": "long"}
