@@ -3,7 +3,7 @@
 An autonomous multi-agent options trading system built for the LabLab.ai Alpaca AI Trading Agents Hackathon.
 
 ## Motivation
-Financial markets move faster than human analysis can keep up with, yet fully trusting generative AI models with execution introduces the risk of costly hallucinations. I built JuventusAITradingBot to demonstrate how separating research intelligence from execution logic—enforced by strict, deterministic risk controls—can harness autonomous agent reasoning while protecting against market volatility and unconstrained execution.
+Financial markets move faster than human analysis can keep up with, yet fully trusting generative AI models with execution introduces the risk of costly hallucinations. I built JuventusAITradingBot to demonstrate how separating research intelligence from execution logic enforced by strict, deterministic risk controls can harness autonomous agent reasoning while protecting against market volatility and unconstrained execution.
 
 ## What It Does
 JuventusAITradingBot coordinates specialized AI agents to analyze market conditions, formulate options trading strategies, and execute orders through the Alpaca API. Rather than relying on a single prompt or continuous LLM loop, the system decouples market research from strategy execution and runs all orders through a hard-coded risk gate to validate trade parameters prior to submission.
